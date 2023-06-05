@@ -6,23 +6,23 @@ You need to install the compiler
   * Fortran compiler: https://gcc.gnu.org/wiki/GFortran/
 #### Compiling Steps
 * Preprocessing: The first stage where all the preprocessing commands will be executed. The preprocessor executes the directives that start with a '#' (#include, #define, and others).
-  * Compilation: In this stage, the preprocessed code will be compiled to object files. Every source code file (.c or .cpp file) will be compiled to a object file (.o). The -c option tells the compiler to generate the object file (.o).
+* Compilation: In this stage, the preprocessed code will be compiled to object files. Every source code file (.c or .cpp file) will be compiled to a object file (.o). The -c option tells the compiler to generate the object file (.o).
   
-    ``` 
-    gcc -c main.c 
-    g++ -c main.cpp
-    gfortran -c main.f90
-    ```
-  * Linking: Subsequently, these object files are linked together to produce the final executable binary file. Using -o option we define the name of final executable file. 
-    ``` 
-    gcc -o program main.o functions.o
-    g++ -o program main.o functions.o
-    gfortran -o program main.o functions.o
-    ```
-  * Execution: The resulting executable file is a binary file that can be run on your system. 
-    ```
-    ./program
-    ```
+  ``` 
+  gcc -c main.c 
+  g++ -c main.cpp
+  gfortran -c main.f90
+  ```
+* Linking: Subsequently, these object files are linked together to produce the final executable binary file. Using -o option we define the name of final executable file. 
+  ``` 
+  gcc -o program main.o functions.o
+  g++ -o program main.o functions.o
+  gfortran -o program main.o functions.o
+  ```
+* Execution: The resulting executable file is a binary file that can be run on your system. 
+  ```
+  ./program
+  ```
 #### Compiler Flags
 You can view the compiler flags using --help option. 
 ```
