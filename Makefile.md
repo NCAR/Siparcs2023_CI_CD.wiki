@@ -1,10 +1,10 @@
 # Creating Makefile for C/C++ or Fortran Code 
 
-## Compiling a [C/C++](https://gcc.gnu.org/) or [Fortran](https://gcc.gnu.org/wiki/GFortran) program:
+## Compiling a [C/C++](https://gcc.gnu.org/) or [Fortran](https://gcc.gnu.org/wiki/GFortran) program
 You need to install the compiler
   * C/C++ compiler: https://gcc.gnu.org/install/
   * Fortran compiler: https://gcc.gnu.org/wiki/GFortran/
-#### Compiling Steps: 
+#### Compiling Steps
 * Preprocessing: The first stage where all the preprocessing commands will be executed. The preprocessor executes the directives that start with a '#' (#include, #define, and others).
   * Compilation: In this stage, the preprocessed code will be compiled to object files. Every source code file (.c or .cpp file) will be compiled to a object file (.o). The -c option tells the compiler to generate the object file (.o).
   
@@ -23,14 +23,14 @@ You need to install the compiler
     ```
     ./program
     ```
-#### Compiler Flags: 
+#### Compiler Flags
 You can view the compiler flags using --help option. 
 ```
 gcc --help
 g++ --help
 gfortran --help
 ```
-#### List of commonly used flags: 
+#### List of commonly used flags
 * Optimization flags: -O2 enables level 2 optimization, while -O3 enables level 3 optimization. Each level of optimization automatically enables some flags for optimization. 
 https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html 
 * Debugging flags: To include debugging information in the compiled executable, use the -g flag. 
@@ -78,7 +78,7 @@ Rules define the relationship between files and action required to build or upda
   LIBS: Libraries to link against
   ```
 
-### If/else condition: 
+### If/else condition
   ```
   ifeq ($(var), ok)
   	echo "var equals ok"
@@ -87,14 +87,14 @@ Rules define the relationship between files and action required to build or upda
   endif
   ```
 
-### Wildcard (%) Operator: 
+### Wildcard (%) Operator
 It's used to create rules for all files of a specific type. 
   ```
   %.o: %.c
   	$(CC) -c -o $@ $< $(CFLAGS)
   ```
 
-### Example: 
+### Example
 
   ```
   CC=g++
