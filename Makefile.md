@@ -30,7 +30,7 @@ gcc --help
 g++ --help
 gfortran --help
 ```
-#### List of commonly used flags
+##### List of commonly used flags
 * Optimization flags: -O2 enables level 2 optimization, while -O3 enables level 3 optimization. Each level of optimization automatically enables some flags for optimization. 
 https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html 
 * Debugging flags: To include debugging information in the compiled executable, use the -g flag. 
