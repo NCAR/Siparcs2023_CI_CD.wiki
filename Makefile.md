@@ -44,6 +44,13 @@ https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
   gfortran -O3 -Wall -g -I/path/to/include -L/path/to/lib -o program main.f90
   ```
 
+#### Environment Variables
+Different environment paths are used for different purposes:
+* PATH: This environment variable is used to find the executable programs. It includes a list of directories, separated by a colon (:). Environment variable for binary files.
+* LD_LIBRARY_PATH: This variable is used by the dynamic linker (ld) to find required shared libraries. 
+  ```
+  export LD_LIBRARY_PATH=/path/to/lib:$LD_LIBRARY_PATH
+  ```
 ## Makefile
 
 Makefile is a file that automates the compilation, building, and maintenance of the program. 
@@ -53,7 +60,8 @@ Make consists of a series of rules, a target, and command to build the target.
 Rules define the relationship between files and action required to build or update them. 
 
 * Create a new file called "Makefile": The file should be in the same directory as your source code files (.c, .cpp, or .f90 files). 
-* Define the compiler and compiler flags
+* Define the compiler and compiler flags.
+* Define the environment variables.
 * **Makefile format:** In the Makefile indentation should be “Tab”.
   ```
   defining compiler
@@ -74,7 +82,7 @@ Rules define the relationship between files and action required to build or upda
   CFLAGS: Extra flags to give to the C compiler
   CXXFLAGS: Extra flags to give to the C++ compiler
   CPPFLAGS: Extra flags to give to the C preprocessor
-  LDFLAGS: Extra flags to give to compilers when they are supposed to invoke the linker (starts with “ -L”
+  LDFLAGS: Extra flags to give to compilers when they are supposed to invoke the linker (starts with “ -L”)
   LIBS: Libraries to link against
   ```
 
