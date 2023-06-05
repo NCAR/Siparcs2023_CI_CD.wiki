@@ -87,7 +87,8 @@ Rules define the relationship between files and action required to build or upda
   endif
   ```
 
-### Wildcard (%) Operator: It's used to create rules for all files of a specific type. 
+### Wildcard (%) Operator: 
+It's used to create rules for all files of a specific type. 
   ```
   %.o: %.c
   	$(CC) -c -o $@ $< $(CFLAGS)
