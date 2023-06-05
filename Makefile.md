@@ -47,7 +47,7 @@ https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
 #### Environment Variables
 Different environment paths are used for different purposes:
 * PATH: This environment variable is used to find the executable programs. It includes a list of directories, separated by a colon (:). Environment variable for binary files.
-* LD_LIBRARY_PATH: This variable is used by the dynamic linker (ld) to find required shared libraries. 
+* LD_LIBRARY_PATH: This variable is used by the dynamic linker (ld) to find required shared libraries. By default linux only looks into /usr/lib for the libraries, so we can add more locations by exporting the LD_LIBRARY_PATH variable.
   ```
   export LD_LIBRARY_PATH=/path/to/lib:$LD_LIBRARY_PATH
   ```
