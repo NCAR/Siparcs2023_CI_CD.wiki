@@ -110,7 +110,7 @@ It's used to create rules for all files of a specific type.
   CFLAGS= -g -O3 -Wall -std=c++11
 
   OBJECTS= common.o functions.o main.o
-  BINARY= Program
+  BINARY= program
 
   all: $(BINARY)
 
@@ -123,3 +123,9 @@ It's used to create rules for all files of a specific type.
   clean: 
   	rm *.o $(BINARY)
   ```
+### Building using the Makefile 
+In the main directory that includes source code files and the Makefile: 
+```
+make
+./program
+```
