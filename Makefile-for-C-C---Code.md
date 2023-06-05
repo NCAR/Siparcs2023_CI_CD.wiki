@@ -55,5 +55,30 @@ https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
   endif
   ```
 
+* Wildcard (%) Operator: It's used to create rules for all files of a specific type. 
+  ```
+  %.o: %.c
+  	$(CC) -c -o $@ $< $(CFLAGS)
+  ```
 
+* Example: 
 
+  ```
+  CC=g++
+  #compiler flag
+  CFLAGS= -g -O3 -Wall -std=c++11
+
+  OBJECTS= common.o functions.o main.o
+  BINARY= Program
+
+  all: $(BINARY)
+
+  $(BINARY): $(OBJECTS)
+  	$(CC) -o $(BINARY) $(OBJECTS) $(CFLAGS)
+
+  %.o: %.cpp
+  	$(CC) -c $(CFLAGS) $<
+
+  clean: 
+  	rm *.o $(BINARY)
+  ```
