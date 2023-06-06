@@ -5,6 +5,7 @@ CMake is an open-source build tool used to control the program compilation.
 CMake uses scripts (named CMakeLists.txt) to generate build systems.
 Building using CMake, generates native Makefiles or project files for your development environment.
 
+### How to build with CMake
 * Create a file named "CMakeLists.txt"
 * Example:
   ```
