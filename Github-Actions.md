@@ -13,6 +13,7 @@
 * **Run steps** (logs the sequence of run steps)
 
 ## Example
+### Simple Workflow Example
 * Must have github cli
 ```
 gh repo create haniyeka/actions_practs --public -c -l MIT
@@ -63,7 +64,7 @@ Then you’ll see it in the “Actions” tab in the repo.
 * The jobs run in parallel. So, it’s possible the last job finishes sooner than the first!
 * Github editor can be useful for syntax validation of the workflows.
  
-### How to use github API to write a comment on a newly created issue
+### Using github API to write a comment on a newly created issue
   * Using Community Action:
     * We use community action to create a comment. 
   * We need an issue ID, so we convert it to JSON file to be able to fetch the issue ID. 
