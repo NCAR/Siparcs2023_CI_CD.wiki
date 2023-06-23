@@ -42,7 +42,7 @@
    ```
 
 
-### Example of Github workflow:
+### Example of Github workflow
 ```
 name: MPIStencil_MPI_CPU_Makefile
 
