@@ -1,4 +1,16 @@
 # Setting up Self-hosted Runners
+When you install a self-hosted runner, you have three levels at which you can install it: enterprise, organization, and repository.
+
+* **Enterprise Level:** Runners installed at this level can be assigned to all organizations within the enterprise, or to a specific organization.
+
+* **Organization Level:** Runners installed at the organization level have the flexibility of being assigned to all repositories within that organization, or just to specific repositories.
+
+* **Repository Level:** Runners installed at the repository level are exclusive to that repository and cannot be used by any other.
+
+By understanding these three levels, you can optimize your runner configuration to best meet your specific needs.
+
+This tutorial is related to the Repository level runners, since I didn't have access to upper levels. 
+
 ## Setting Up Casper Runners for GitHub Actions
 1. Log in to Casper: 
    ```
