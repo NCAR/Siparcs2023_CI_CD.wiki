@@ -66,5 +66,5 @@ jobs:
         ./MPIStencil
 ```
 Successful MPI workflows: 
-https://github.com/NCAR/Siparcs2023_CI_CD/actions/runs/5357484830
+* https://github.com/NCAR/Siparcs2023_CI_CD/actions/runs/5357484830
  
