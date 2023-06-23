@@ -30,6 +30,7 @@ This tutorial is related to the Repository level runners, since I didn't have ac
    ```
    module load nvhpc/23.1
    module load openmpi/4.1.4
+   module load cmake # If you're building with CMAKE
    ```
 5. Initiate an interactive session with a GPU by executing the following command:
    ```
