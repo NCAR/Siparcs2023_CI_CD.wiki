@@ -93,4 +93,6 @@ This workflow is triggered by a push or a pull request on the 'main' branch that
 
 **Successful MPI workflows: **
 * https://github.com/NCAR/Siparcs2023_CI_CD/actions/runs/5357484830
+* https://github.com/NCAR/Siparcs2023_CI_CD/actions/runs/5359389614
+
  
