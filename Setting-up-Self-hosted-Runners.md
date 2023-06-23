@@ -25,3 +25,9 @@
 7. In the repository's setting >> Actions >> Runners also the new self-hosted runner should be listed: 
   
 ![image](https://github.com/NCAR/Siparcs2023_CI_CD/assets/60451859/1747d172-429b-404a-8a8a-ccf6ca95b8e6)
+
+8. Now just trigger an event to run a workflow which includes the runner's label. 
+
+  ```
+  runs-on: [self-hosted, Linux, X64, casper]
+  ```
