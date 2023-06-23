@@ -1,0 +1,82 @@
+# Setting up Self-hosted Runners
+## Setting Up Casper Runners for GitHub Actions
+1. Log in to Casper: 
+   ```
+   username@casper.ucar.edu
+   ```
+   Remember to replace "username" with your actual Casper account username in these instructions.
+2. Navigate to the directory where you want to store the runner files:
+   ```
+   cd /glade/work/username 
+   ```
+3. Follow the step-by-step instructions provided in the repository's settings. You can find these by navigating to: Settings > Actions > Runners > New self-hosted runners.
+
+   ![image](https://github.com/NCAR/Siparcs2023_CI_CD/assets/60451859/7cc23d6e-7779-4034-b211-35ce5b3097dc)
+
+4. In order to prepare your environment correctly, load the necessary modules by executing the following commands:
+   ```
+   module load nvhpc/23.1
+   module load openmpi/4.1.4
+   ```
+5. Initiate an interactive session with a GPU by executing the following command:
+   ```
+   execcasper -A NTDD0005 -l walltime=02:00:00 -l select=1:ncpus=1:ngpus=1:mem=50GB -l gpu_type=v100
+   ```
+   This command is requesting an interactive session with 1 CPU core, 1 GPU, and 50GB of memory, specifying the GPU type as v100. The session will be available for 2 hours.
+
+6. Navigate to the actions-runner directory (referenced in step 3) and execute the run.sh script. This initiates the GitHub Actions runner.
+7. Upon successful initiation, the following output will appear:
+   ```
+   √ Connected to GitHub
+
+   Current runner version: '2.305.0'
+   2023-06-23 14:32:09Z: Listening for Jobs
+   ```
+8. To verify the runner's status, navigate to the repository's settings in GitHub. Under Settings > Actions > Runners, the new self-hosted runner should now appear in the list.
+  
+   ![image](https://github.com/NCAR/Siparcs2023_CI_CD/assets/60451859/1747d172-429b-404a-8a8a-ccf6ca95b8e6)
+
+9. You're now ready to initiate an event that will execute a workflow. Make sure the workflow includes the label of the runner. In the workflow file, specify the runner using the following syntax:
+   ```
+   runs-on: [self-hosted, Linux, X64, casper]
+   ```
+
+
+### Example of Github workflow:
+```
+name: MPIStencil_MPI_CPU_Makefile
+
+on:
+  push:
+    branches:
+      - main
+    paths: 
+      - Makefile/MPIStencil/MPI/CPU/
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  Makefile:
+    runs-on: [self-hosted, Linux, X64, casper]
+      #container:
+      #image: haniyeka/cuda_mpi_container:6.0
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Navigate to directory and make
+      run: |
+        echo $LD_LIBRARY_PATH
+        cd Makefile/MPIStencil/MPI/CPU/
+        pwd
+        make
+        echo "Test run:"
+        ./MPIStencil
+```
+
+This workflow is triggered by a push or a pull request on the 'main' branch that involves files in the Makefile/MPIStencil/MPI/CPU/ path, or manually by a workflow dispatch. The jobs run on our 'casper' runner, checking out the repository and then navigating to the appropriate directory to compile and run the executable MPIStencil file.
+
+**Successful MPI workflows: **
+* https://github.com/NCAR/Siparcs2023_CI_CD/actions/runs/5357484830
+ 
