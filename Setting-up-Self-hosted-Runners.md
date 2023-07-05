@@ -104,24 +104,24 @@ This guide will demonstrate the process of using both Singularity and Docker ima
 
 1. To use a Singularity image, which is recommended if you are working on Casper or any other cluster, first log in and initiate an interactive job:
 
-```
-ssh username@casper.ucar.edu
-```
+   ```
+   ssh username@casper.ucar.edu
+   ```
 2. To execute a job on Casper using the 'execcasper' command with specific resources, use the following command:
-```execcasper -A NTDD0005 -l walltime=10:00:00 -l select=1:ncpus=1:mpiprocs=1:ngpus=1:mem=50GB -l gpu_type=v100```
-This command requests a job allocation under the project 'NTDD0005' with a maximum walltime of 10 hours. It also specifies the resources required for the job, including 1 CPU, 1 MPI process, 1 GPU of type 'v100', and 50GB of memory.
+   ```execcasper -A NTDD0005 -l walltime=10:00:00 -l select=1:ncpus=1:mpiprocs=1:ngpus=1:mem=50GB -l gpu_type=v100```
+   This command requests a job allocation under the project 'NTDD0005' with a maximum walltime of 10 hours. It also specifies the resources required for the job, including 1 CPU, 1 MPI process, 1 GPU of type 'v100', and 50GB of memory.
 
 3. Next, load the Singularity module:
-```
-module load singularity
-```
+   ```
+   module load singularity
+   ```
 
 4. Finally, run your image. If you're sourcing from a Docker image, you will need to pull the image with Singularity:
-```
-singularity pull docker://nvcr.io/nvidia/nvhpc:23.5-devel-cuda_multi-ubuntu22.04
-```
+   ```
+   singularity pull docker://nvcr.io/nvidia/nvhpc:23.5-devel-cuda_multi-ubuntu22.04
+   ```
 
 5. Once you've pulled the Docker image, launch a Singularity shell session with the 'nvhpc_23.5-devel-cuda_multi-ubuntu22.04.sif' image, while also enabling Nvidia GPU support and binding the '/glade' directory from the host to the same path in the container, use the following command:
-```
-singularity shell --nv --bind /glade:/glade nvhpc_23.5-devel-cuda_multi-ubuntu22.04.sif
-```
+   ```
+   singularity shell --nv --bind /glade:/glade nvhpc_23.5-devel-cuda_multi-ubuntu22.04.sif
+   ```
