@@ -163,3 +163,9 @@ This guide will demonstrate the process of using both Singularity and Docker ima
            echo "Test Run:"
            ./matrix_mult
    ```
+   This workflow is named simple_workflow_singularity and it triggers on a schedule (every Monday at midnight), on a push to the 'main' branch that includes changes to the files in the 'Makefile/matrixMult/FORTRAN/' directory, on a pull request to the 'main' branch, and on manual workflow dispatch.
+
+   The workflow has a single job, Build_Makefile, which runs on a self-hosted Linux x64 runner 'casper'. In this job, first, the latest version of your repository is checked out using the 'actions/checkout@v3' action.
+
+   The next step, titled 'Navigate to directory and build with make', involves moving to the 'Makefile/matrixMult/FORTRAN/' directory, verifying the current directory with 'pwd', building the program with 'make', and then running the 'matrix_mult' executable while outputting "Test Run:" to the console.
+   
