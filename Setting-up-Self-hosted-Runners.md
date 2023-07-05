@@ -95,4 +95,16 @@ This workflow is triggered by a push or a pull request on the 'main' branch that
 * https://github.com/NCAR/Siparcs2023_CI_CD/actions/runs/5357484830
 * https://github.com/NCAR/Siparcs2023_CI_CD/actions/runs/5359389614
 
- 
+### Utilizing Self-hosted Runners and Containers
+In order to operate containers within self-hosted runners, it's essential to have either a Docker or Singularity container. If the runners don't provide you with sudo privileges, a Singularity image will be needed. This is often the case on clusters where most users lack sudo permissions. When setting up a self-hosted runner, it's possible to use a Docker image located on Dockerhub if you have docker installed on your runner and you have sudo access right.
+
+This guide will demonstrate the process of using both Singularity and Docker images on self-hosted runners.
+
+To use a Singularity image, which is recommended if you are working on Casper or any other cluster, first log in and initiate an interactive job:
+```ssh username@casper.ucar.edu```
+
+Next, load the Singularity module:
+```module load singularity```
+
+Finally, run your image. If you're sourcing from a Docker image, you will need to pull the image with Singularity:
+```singularity pull docker://nvcr.io/nvidia/nvhpc:23.5-devel-cuda_multi-ubuntu22.04```
