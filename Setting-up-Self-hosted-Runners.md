@@ -125,3 +125,8 @@ This guide will demonstrate the process of using both Singularity and Docker ima
    ```
    singularity shell --nv --bind /glade:/glade nvhpc_23.5-devel-cuda_multi-ubuntu22.04.sif
    ```
+6. Next, navigate to the directory containing the runner's run.sh script and the the script with the following command:
+   ```
+   cd /path/to/actions-runner/
+   ./run.sh
+   ```
