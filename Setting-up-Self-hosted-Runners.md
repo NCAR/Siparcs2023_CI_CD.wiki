@@ -100,7 +100,7 @@ In order to operate containers within self-hosted runners, it's essential to hav
 
 This guide will demonstrate the process of using both Singularity and Docker images on self-hosted runners.
 
-#### Using singularity image: 
+#### Using singularity image
 
 1. To use a Singularity image, which is recommended if you are working on Casper or any other cluster, first log in and initiate an interactive job:
 
@@ -150,8 +150,6 @@ This guide will demonstrate the process of using both Singularity and Docker ima
    jobs:
      Build_Makefile:
        runs-on: [self-hosted, Linux, X64, casper]
-       #container:
-       #  image: nvcr.io/nvidia/nvhpc:23.5-devel-cuda_multi-ubuntu22.04
        steps:
        - uses: actions/checkout@v3
     
@@ -168,4 +166,38 @@ This guide will demonstrate the process of using both Singularity and Docker ima
    The workflow has a single job, Build_Makefile, which runs on a self-hosted Linux x64 runner 'casper'. In this job, first, the latest version of your repository is checked out using the 'actions/checkout@v3' action.
 
    The next step, titled 'Navigate to directory and build with make', involves moving to the 'Makefile/matrixMult/FORTRAN/' directory, verifying the current directory with 'pwd', building the program with 'make', and then running the 'matrix_mult' executable while outputting "Test Run:" to the console.
-   
+
+#### Using docker image 
+Given that Casper and most clusters don't have Docker installed (as users usually lack sudo privileges), it's advisable to pull the Docker image as a Singularity image and follow the previous steps. However, if you're using a self-hosted runner where Docker is installed and sudo rights are granted, you can modify the previous workflow as shown below:
+   ```
+   name: simple_workflow_singularity
+
+   on:
+     schedule:
+       - cron: '0 0 * * MON' 
+     push:
+       branches: 
+         - main
+       paths: 
+         - Makefile/matrixMult/FORTRAN/** 
+     pull_request:
+       branches:
+         - main
+     workflow_dispatch:
+
+   jobs:
+     Build_Makefile:
+       runs-on: [self-hosted, Linux, X64, laptop]
+       container:
+         image: nvcr.io/nvidia/nvhpc:23.5-devel-cuda_multi-ubuntu22.04
+       steps:
+       - uses: actions/checkout@v3
+    
+       - name: Navigate to directory and build with make
+         run: |
+           cd Makefile/matrixMult/FORTRAN/ 
+           pwd
+           make
+           echo "Test Run:"
+           ./matrix_mult
+   ```
