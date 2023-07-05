@@ -130,3 +130,36 @@ This guide will demonstrate the process of using both Singularity and Docker ima
    cd /path/to/actions-runner/
    ./run.sh
    ```
+7. Sample of workflow: 
+   ```
+   name: simple_workflow_singularity
+
+   on:
+     schedule:
+       - cron: '0 0 * * MON' 
+     push:
+       branches: 
+         - main
+       paths: 
+         - Makefile/matrixMult/FORTRAN/** 
+     pull_request:
+       branches:
+         - main
+     workflow_dispatch:
+
+   jobs:
+     Build_Makefile:
+       runs-on: [self-hosted, Linux, X64, casper]
+       #container:
+       #  image: nvcr.io/nvidia/nvhpc:23.5-devel-cuda_multi-ubuntu22.04
+       steps:
+       - uses: actions/checkout@v3
+    
+       - name: Navigate to directory and build with make
+         run: |
+           cd Makefile/matrixMult/FORTRAN/ 
+           pwd
+           make
+           echo "Test Run:"
+           ./matrix_mult
+   ```
