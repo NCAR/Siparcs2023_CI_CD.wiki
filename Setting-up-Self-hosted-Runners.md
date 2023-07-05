@@ -101,10 +101,13 @@ In order to operate containers within self-hosted runners, it's essential to hav
 This guide will demonstrate the process of using both Singularity and Docker images on self-hosted runners.
 
 To use a Singularity image, which is recommended if you are working on Casper or any other cluster, first log in and initiate an interactive job:
+
 ```ssh username@casper.ucar.edu```
 
 Next, load the Singularity module:
+
 ```module load singularity```
 
 Finally, run your image. If you're sourcing from a Docker image, you will need to pull the image with Singularity:
+
 ```singularity pull docker://nvcr.io/nvidia/nvhpc:23.5-devel-cuda_multi-ubuntu22.04```
