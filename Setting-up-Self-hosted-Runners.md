@@ -33,7 +33,7 @@ This tutorial is related to the Repository level runners, since I didn't have ac
 
    ![image](https://github.com/NCAR/Siparcs2023_CI_CD/assets/60451859/7cc23d6e-7779-4034-b211-35ce5b3097dc)
 
-   In these steps, you have the opportunity to assign specific labels to the runner. These labels play a crucial role when you need to choose a particular runner to execute a workflow.
+   In these steps, you have the opportunity to assign specific labels to the runner. These labels play a crucial role when you need to choose a particular runner to execute a workflow. Here, I have specified "casper" label for runners on casper.
 
 5. In order to prepare your environment correctly, load the necessary modules by executing the following commands:
    ```
