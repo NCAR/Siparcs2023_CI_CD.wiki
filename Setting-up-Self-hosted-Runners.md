@@ -21,17 +21,19 @@ This tutorial is related to the Repository level runners, since I didn't have ac
    ```
    cd /glade/work/username 
    ```
-3. Follow the step-by-step instructions provided in the repository's settings. You can find these by navigating to: Settings > Actions > Runners > New self-hosted runners.
 
-   ![image](https://github.com/NCAR/Siparcs2023_CI_CD/assets/60451859/7cc23d6e-7779-4034-b211-35ce5b3097dc)
-
-   In these steps, you have the opportunity to assign specific labels to the runner. These labels play a crucial role when you need to choose a particular runner to execute a workflow.
-
-4. Initiate an interactive session with a GPU by executing the following command:
+3. Initiate an interactive session with a GPU by executing the following command:
    ```
    execcasper -A NTDD0005 -l walltime=02:00:00 -l select=1:ncpus=1:ngpus=1:mem=50GB -l gpu_type=v100
    ```
    This command is requesting an interactive session with 1 CPU core, 1 GPU, and 50GB of memory, specifying the GPU type as v100. The session will be available for 2 hours.
+
+
+4. Follow the step-by-step instructions provided in the repository's settings. You can find these by navigating to: Settings > Actions > Runners > New self-hosted runners.
+
+   ![image](https://github.com/NCAR/Siparcs2023_CI_CD/assets/60451859/7cc23d6e-7779-4034-b211-35ce5b3097dc)
+
+   In these steps, you have the opportunity to assign specific labels to the runner. These labels play a crucial role when you need to choose a particular runner to execute a workflow.
 
 5. In order to prepare your environment correctly, load the necessary modules by executing the following commands:
    ```
