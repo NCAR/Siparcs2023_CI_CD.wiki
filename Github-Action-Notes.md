@@ -73,3 +73,20 @@ The fifth star is the day of the week.
 In the provided example, the CRON expression '0 0 * * MON' tells the workflow to run at midnight (0 minutes and 0 hours) of every Monday.
 
 
+## Path-Based Workflow Triggers in GitHub Actions
+
+GitHub Actions workflows can be triggered based on changes to specific files or directories in your repository by using the paths filter. This feature is useful for scenarios where you only want to run a workflow if certain parts of your codebase are modified.
+
+Here's an example:
+```
+on:
+  push:
+    branches:
+      - main
+    paths: 
+      - /path/to/directory/or/file
+```
+
+he push trigger activates the workflow whenever commits are pushed to the main branch. However, this workflow will only run if there are changes in the root directory (/path/to/directory/or/file) due to the paths filter.
+
+Please follow the list of complete filters and conditions on: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
