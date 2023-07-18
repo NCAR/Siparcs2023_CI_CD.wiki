@@ -52,3 +52,24 @@ Please replace 'your_commit_sha' with the SHA of your intended commit.
 By using this approach, you have the flexibility to execute workflows on any version of the codebase in your repository. This can be particularly useful for re-running tests, rebuilding artifacts, or reproducing behavior from a specific point in your project's history.
 
 
+## Scheduling GitHub Actions Workflow
+In GitHub Actions, workflows can be set up to run automatically at scheduled times using the schedule event and CRON syntax.
+Here's an example of a workflow configured to run on a schedule:
+```
+on:
+  schedule:
+    # Runs the workflow every Monday at midnight.
+    - cron: '0 0 * * MON'
+```
+
+The cron syntax in the schedule event follows this format: * * * * *.
+
+The first star represents the minute of the hour (0 - 59).
+The second star denotes the hour of the day in 24-hour format (0 - 23).
+The third star represents the day of the month (1 - 31).
+The fourth star stands for the month of the year (1 - 12).
+The fifth star is the day of the week.
+
+In the provided example, the CRON expression '0 0 * * MON' tells the workflow to run at midnight (0 minutes and 0 hours) of every Monday.
+
+
