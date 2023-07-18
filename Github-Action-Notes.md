@@ -1,4 +1,4 @@
-# Some important notes:
+# Some Important Notes
 
 ## Using Environment Variables in GitHub Actions
 
