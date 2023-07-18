@@ -28,7 +28,7 @@ Here's an example:
 
 This method follows the guidance given in [Environment files in GitHub Actions](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#environment-files).
 
-$GITHUB_ENV is an environment variable provided by GitHub Actions. It points to an environment file on the runner that is automatically created when the workflow begins. This file is used to set environment variables that should persist across multiple steps in the job.
+**$GITHUB_ENV** is an environment variable provided by GitHub Actions. It points to an environment file on the runner that is automatically created when the workflow begins. This file is used to set environment variables that should persist across multiple steps in the job.
 Remember, though, that these environment variables are scoped to the job, so they won't be available in other jobs or future runs of the workflow. 
 
 ## Executing a GitHub Workflow on a Specific Commit
