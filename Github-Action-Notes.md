@@ -87,6 +87,6 @@ on:
       - /path/to/directory/or/file
 ```
 
-he push trigger activates the workflow whenever commits are pushed to the main branch. However, this workflow will only run if there are changes in the root directory (/path/to/directory/or/file) due to the paths filter.
+The push trigger activates the workflow whenever commits are pushed to the main branch. However, this workflow will only run if there are changes in the root directory (/path/to/directory/or/file) due to the paths filter.
 
 Please follow the list of complete filters and conditions on: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
