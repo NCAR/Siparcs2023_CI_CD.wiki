@@ -59,6 +59,7 @@ This tutorial is related to the Repository level runners, since I didn't have ac
    runs-on: [self-hosted, Linux, X64, casper]
    ```
 
+**NOTE**: In one of the steps, you will notice that when configuring the runner we must specify a directory (the default is _work). This directory is where the repository will be copied. Later, when you execute the workflow, you'll find the runner's local version of the repository in that folder, reflecting the changes made by the workflow. Furthermore, if you desire a copy of the repository from a specific commit, please refer to this documentation: https://github.com/NCAR/Siparcs2023_CI_CD/wiki/Github-Action-Notes#executing-a-github-workflow-on-a-specific-commit
 
 ### Example of Github workflow
 ```
