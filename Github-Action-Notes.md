@@ -30,3 +30,25 @@ This method follows the guidance given in [Environment files in GitHub Actions](
 
 $GITHUB_ENV is an environment variable provided by GitHub Actions. It points to an environment file on the runner that is automatically created when the workflow begins. This file is used to set environment variables that should persist across multiple steps in the job.
 Remember, though, that these environment variables are scoped to the job, so they won't be available in other jobs or future runs of the workflow. 
+
+## Executing a GitHub Workflow on a Specific Commit
+
+The key component of running a GitHub Actions workflow on a specific commit involves setting the ref option in the actions/checkout step of the workflow to the SHA of the desired commit. This enables you to control the version of the code that the workflow operates on.
+
+Here's an example of a simplified workflow that illustrates this:
+
+```
+jobs:
+  Build:
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+      with:
+        ref: 'your_commit_sha'
+```
+
+Please replace 'your_commit_sha' with the SHA of your intended commit.
+
+By using this approach, you have the flexibility to execute workflows on any version of the codebase in your repository. This can be particularly useful for re-running tests, rebuilding artifacts, or reproducing behavior from a specific point in your project's history.
+
+
