@@ -1,7 +1,7 @@
 ## Docker Image: haniyeka/carl_fftw_heffte:1.0
 
 
-NOTE: I tried to run the commands of [casper_install_fftw_heffte.sh](https://github.com/haniyeka/MURaM_main/blob/main/casper/casper_install_fftw_heffte.sh) directly in the Dockerfile (with base: [Carl's docker image](http://registry.gitlab.com/cponder/containers/ubuntu-pgi-openmpi/selene:latest)), but I faced an error when running `./configure CC=pgcc CFLAGS="-O3"  --prefix=$FFTW_DIR --enable-threads --enable-mpi`. So, I changed the method. The base image includes pgcc, but for some reasons the command resulted in an error. 
+NOTE: I tried to run the commands of [casper_install_fftw_heffte.sh](https://github.com/haniyeka/MURaM_main/blob/main/casper/casper_install_fftw_heffte.sh) directly in the Dockerfile (with base: [Carl's docker image](http://registry.gitlab.com/cponder/containers/ubuntu-pgi-openmpi/selene:latest)), but I faced an error when running `./configure CC=pgcc CFLAGS="-O3"  --prefix=$FFTW_DIR --enable-threads --enable-mpi`. The base image includes pgcc, but for some reasons the command resulted in an error. 
 
 So, I changed the method: 
 This Docker image, haniyeka/carl_fftw_heffte:1.0, is based on Carl's Docker image available at registry.gitlab.com/cponder/containers/ubuntu-pgi-openmpi/selene:latest. The image has been customized to include FFTW3 and HeFFTe libraries. These libraries have been installed using the casper_install_fftw_heffte.sh script, initially run on the Casper system. These pre-installed libraries are expected to offer users a ready-to-use computational environment.
