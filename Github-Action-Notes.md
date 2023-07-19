@@ -31,6 +31,25 @@ This method follows the guidance given in [Environment files in GitHub Actions](
 **$GITHUB_ENV** is an environment variable provided by GitHub Actions. It points to an environment file on the runner that is automatically created when the workflow begins. This file is used to set environment variables that should persist across multiple steps in the job.
 Remember, though, that these environment variables are scoped to the job, so they won't be available in other jobs or future runs of the workflow. 
 
+## Understanding Environment Variable Scope in GitHub Actions Steps
+It's important to note that due to the way environment variables are scoped, a variable set in one step cannot be used within the same step. Here's an example:
+
+```
+steps:
+- name: Set Image path
+  run: |
+    # NOTE: We cannot set and use the variable in the same step -- it will be empty
+    echo "IMAGE_PATH=/glade/u/home/$USER/selene_latest.sif" >> $GITHUB_ENV
+- name: Load Singularity Image
+  run: | 
+    echo $IMAGE_PATH
+    module load singularity
+    singularity shell --nv --bind /glade:/glade $IMAGE_PATH
+```
+In the first step, IMAGE_PATH is set by writing its value to $GITHUB_ENV. Modifications to $GITHUB_ENV, such as adding a new environment variable, are effective only in the following and future steps.
+
+Due to this scope limitation, if we attempt to use the IMAGE_PATH variable within the same step it's set, we'd get an empty value. 
+
 ## Executing a GitHub Workflow on a Specific Commit
 
 The key component of running a GitHub Actions workflow on a specific commit involves setting the ref option in the actions/checkout step of the workflow to the SHA of the desired commit. This enables you to control the version of the code that the workflow operates on.
