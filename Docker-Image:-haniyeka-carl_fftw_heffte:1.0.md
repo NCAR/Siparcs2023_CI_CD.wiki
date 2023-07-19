@@ -1,4 +1,4 @@
-## Documentation for Docker Image: haniyeka/carl_fftw_heffte:1.0
+## Docker Image: haniyeka/carl_fftw_heffte:1.0
 This Docker image, haniyeka/carl_fftw_heffte:1.0, is based on Carl's Docker image available at registry.gitlab.com/cponder/containers/ubuntu-pgi-openmpi/selene:latest. The image has been customized to include FFTW3 and HeFFTe libraries. These libraries have been installed using the casper_install_fftw_heffte.sh script, initially run on the Casper system. These pre-installed libraries are expected to offer users a ready-to-use computational environment.
 
 ### Image Creation Process
