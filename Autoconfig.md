@@ -83,3 +83,11 @@ A tool for producing shell scripts that automatically configure software source 
   * AC_SUBST(objs, ["$object_files"]): This command is used to fill a variable in Makefile.in and allows you to use it in configure.ac.
 * Commenting:
   * dnl: This is used to discard the next line in Autoconf.
+
+```
+Written by: Haniye Kashgarani
+            Affiliation: University of Wyoming
+            ORCID: 0000-0001-6059-1920
+            Date: 2023-07-20T19:51:32+00:00
+            Github: haniyeka
+```
