@@ -109,3 +109,12 @@ on:
 The push trigger activates the workflow whenever commits are pushed to the main branch. However, this workflow will only run if there are changes in the root directory (/path/to/directory/or/file) due to the paths filter.
 
 Please follow the list of complete filters and conditions on: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+
+
+```
+Written by: Haniye Kashgarani
+            Affiliation: University of Wyoming
+            ORCID: 0000-0001-6059-1920
+            Date: 2023-07-20T19:51:32+00:00
+            Github: haniyeka
+```
