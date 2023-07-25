@@ -48,4 +48,10 @@ This Docker image, haniyeka/carl_fftw_heffte:1.0, is based on Carl's Docker imag
    ```
    singularity shell haniyeka_carl_fftw_heffte_1.0.sif
    ```
-
+```
+Written by: Haniye Kashgarani
+            Affiliation: University of Wyoming
+            ORCID: 0000-0001-6059-1920
+            Date: 2023-07-20T19:51:32+00:00
+            Github: haniyeka
+```
