@@ -206,3 +206,12 @@ Given that Casper and most clusters don't have Docker installed (as users usuall
            echo "Test Run:"
            ./matrix_mult
    ```
+
+
+```
+Written by: Haniye Kashgarani
+            Affiliation: University of Wyoming
+            ORCID: 0000-0001-6059-1920
+            Date: 2023-07-20T19:51:32+00:00
+            Github: haniyeka
+```
